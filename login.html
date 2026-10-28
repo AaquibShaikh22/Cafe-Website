@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Bean &amp; Bloom</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js"></script>
+</head>
+
+<body id="top">
+    <header class="small" style="--bg:url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85')">
+        <nav>
+            <a class="logo" href="index.html">☕ Bean &amp; Bloom</a>
+            <input type="checkbox" id="mt">
+            <label for="mt" class="menu-toggle">☰ Menu</label>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="booking.html">Book a Table</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html" class="on">Login</a>
+            </div>
+        </nav>
+        <div class="page-title">
+            <small>Welcome back</small>
+            <h1 id="pageHeading">Login</h1>
+            <p>Sign in to manage your bookings.</p>
+        </div>
+    </header>
+
+    <section>
+        <form class="form-card narrow" id="authForm">
+            <h2 id="formTitle">Login to your account</h2>
+            <p class="sub" id="formSub">Enter your email and password.</p>
+
+            <div class="field" id="nameField" hidden>
+                <label for="fullname">Full name</label>
+                <input type="text" id="fullname">
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" minlength="6" required>
+            </div>
+            <div class="field" id="confirmField" hidden>
+                <label for="confirm">Confirm password</label>
+                <input type="password" id="confirm" minlength="6">
+            </div>
+
+            <button class="btn" type="submit" id="submitBtn">Login</button>
+            <div class="msg" id="authMsg" role="status"></div>
+
+            <p class="switch">
+                <span id="switchText">New here?</span>
+                <button type="button" id="switchBtn">Create an account</button>
+            </p>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bean &amp; Bloom &middot; 123 Maple Street, New York &middot; <a href="contact.html">Get in touch</a></p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('authForm');
+        const msg = document.getElementById('authMsg');
+        const nameField = document.getElementById('nameField');
+        const confirmField = document.getElementById('confirmField');
+        let registering = false;
+
+        function setMode(isRegister) {
+            registering = isRegister;
+            nameField.hidden = !isRegister;
+            confirmField.hidden = !isRegister;
+            document.getElementById('fullname').required = isRegister;
+            document.getElementById('confirm').required = isRegister;
+
+            document.getElementById('pageHeading').textContent = isRegister ? 'Sign Up' : 'Login';
+            document.getElementById('formTitle').textContent = isRegister ? 'Create your account' : 'Login to your account';
+            document.getElementById('formSub').textContent = isRegister ? 'It only takes a minute.' : 'Enter your email and password.';
+            document.getElementById('submitBtn').textContent = isRegister ? 'Sign Up' : 'Login';
+            document.getElementById('switchText').textContent = isRegister ? 'Already have an account?' : 'New here?';
+            document.getElementById('switchBtn').textContent = isRegister ? 'Login' : 'Create an account';
+            msg.classList.remove('show');
+        }
+
+        document.getElementById('switchBtn').addEventListener('click', () => setMode(!registering));
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (registering && document.getElementById('password').value !== document.getElementById('confirm').value) {
+                msg.textContent = 'Passwords do not match. Please check and try again.';
+                msg.classList.add('show');
+                return;
+            }
+            // demo only: there is no server, so nothing is actually stored or checked
+            msg.textContent = registering
+                ? 'Account created (demo). Connect a backend to make this real.'
+                : 'Logged in (demo). Connect a backend to make this real.';
+            msg.classList.add('show');
+        });
+    </script>
+</body>
+
+</html>

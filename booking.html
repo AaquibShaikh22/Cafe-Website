@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Table | Bean &amp; Bloom</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js"></script>
+</head>
+
+<body id="top">
+    <header class="small" style="--bg:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85')">
+        <nav>
+            <a class="logo" href="index.html">☕ Bean &amp; Bloom</a>
+            <input type="checkbox" id="mt">
+            <label for="mt" class="menu-toggle">☰ Menu</label>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="booking.html" class="on">Book a Table</a>
+                <a href="contact.html">Contact</a>
+                <a href="login.html">Login</a>
+            </div>
+        </nav>
+        <div class="page-title">
+            <small>Reserve your spot</small>
+            <h1>Book a Table</h1>
+            <p>Pick a date and time and we will keep a cozy corner ready for you.</p>
+        </div>
+    </header>
+
+    <section>
+        <form class="form-card" id="bookingForm">
+            <h2>Your reservation</h2>
+            <p class="sub">Open Mon-Sat 7am - 6pm, Sunday 8am - 2pm.</p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="field full">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="field">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="field">
+                    <label for="time">Time</label>
+                    <input type="time" id="time" name="time" min="07:00" max="18:00" required>
+                </div>
+                <div class="field full">
+                    <label for="guests">Number of guests</label>
+                    <select id="guests" name="guests" required>
+                        <option value="1">1 guest</option>
+                        <option value="2" selected>2 guests</option>
+                        <option value="3">3 guests</option>
+                        <option value="4">4 guests</option>
+                        <option value="5">5 guests</option>
+                        <option value="6">6 guests</option>
+                        <option value="7+">7 or more</option>
+                    </select>
+                </div>
+                <div class="field full">
+                    <label for="notes">Special requests (optional)</label>
+                    <textarea id="notes" name="notes" placeholder="Birthday, window seat, allergies..."></textarea>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Confirm Booking</button>
+            <div class="msg" id="bookingMsg" role="status"></div>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bean &amp; Bloom &middot; 123 Maple Street, New York &middot; <a href="contact.html">Get in touch</a></p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('bookingForm');
+        const msg = document.getElementById('bookingMsg');
+        const dateInput = document.getElementById('date');
+
+        // can't book a day in the past
+        dateInput.min = new Date().toISOString().split('T')[0];
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const guests = document.getElementById('guests').value;
+            const date = dateInput.value;
+            const time = document.getElementById('time').value;
+
+            msg.textContent = `Thank you, ${name}! Your table for ${guests} is booked for ${date} at ${time}.`;
+            msg.classList.add('show');
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>
